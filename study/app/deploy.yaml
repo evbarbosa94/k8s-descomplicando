@@ -3,16 +3,20 @@ kind: Pod
 metadata:
   creationTimestamp: null
   labels:
-    run: everton-silva
-  name: everton-silva
+    run: everton-barbosa
+    app: web-servers
+  name: everton-barbosa
 spec:
   containers:
   - image: nginx
     name: everton-silva
-    ports:
-    - containerPort: 80
     resources: {}
+  - image: busybox
+    name: apache
+    args: 
+    - sleep 
+    - "600"
   dnsPolicy: ClusterFirst
-  restartPolicy: Always
-status: {}
+  restartPolicy: Always 
+
 
